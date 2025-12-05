@@ -1,23 +1,22 @@
 pipeline {
     agent any
 
-    tools {
-        php 'php-latest'
-    }
-
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main',
-                    url: 'https://github.com/username/repo-php-kamu.git'
+                git url: 'https://github.com/username/repo-kamu.git'
             }
         }
 
         stage('Run PHP Program') {
             steps {
-                script {
-                    bat 'php index.php'
-                }
+                bat 'php index.php'
+            }
+        }
+
+        stage('Run Unit Tests') {
+            steps {
+                bat 'vendor\\bin\\phpunit --testdox'
             }
         }
     }
